@@ -1,0 +1,133 @@
+import Button from "@/components/ui/button";
+import Example from "../../_components/example";
+
+# Button
+
+Przycisk do wykonywania akcji, takich jak zapisanie zmian, otwarcie okna dialogowego lub wysłanie formularza.
+
+## Użycie
+
+Wpisz treść etykiety między znacznikami `Button` lub podaj ją przez `label`. W formularzu ustaw `type="submit"` na przycisku wysyłającym dane.
+
+<Example>
+  <Button>Wyślij</Button>
+</Example>
+
+```tsx
+import Button from "@/components/ui/button";
+
+export default function ButtonExample() {
+  return <Button>Wyślij</Button>;
+}
+```
+
+## Solid
+
+Wypełniony przycisk sprawdza się jako główna akcja w sekcji. Domyślnie `Button` używa wariantu `solid` i koloru `primary`.
+
+<Example>
+  <Button variant="solid" color="primary">Primary</Button>
+  <Button variant="solid" color="secondary">Secondary</Button>
+  <Button variant="solid" color="success">Success</Button>
+  <Button variant="solid" color="info">Info</Button>
+  <Button variant="solid" color="warning">Warning</Button>
+  <Button variant="solid" color="error">Error</Button>
+</Example>
+
+```tsx
+<Button variant="solid" color="success">Success</Button>
+```
+
+## Outline
+
+Obramowanie wyraźnie wyznacza obszar przycisku. Wariant `outline` pasuje do akcji pomocniczej umieszczonej obok głównego przycisku.
+
+<Example>
+  <Button variant="outline" color="primary">Primary</Button>
+  <Button variant="outline" color="secondary">Secondary</Button>
+  <Button variant="outline" color="success">Success</Button>
+  <Button variant="outline" color="info">Info</Button>
+  <Button variant="outline" color="warning">Warning</Button>
+  <Button variant="outline" color="error">Error</Button>
+</Example>
+
+```tsx
+<Button variant="outline" color="info">Info</Button>
+```
+
+## Ghost
+
+Przezroczyste tło sprawdza się przy mniej eksponowanych akcjach, np. w pasku narzędzi. Po najechaniu pojawia się delikatne wypełnienie.
+
+<Example>
+  <Button variant="ghost" color="primary">Primary</Button>
+  <Button variant="ghost" color="secondary">Secondary</Button>
+  <Button variant="ghost" color="success">Success</Button>
+  <Button variant="ghost" color="info">Info</Button>
+  <Button variant="ghost" color="warning">Warning</Button>
+  <Button variant="ghost" color="error">Error</Button>
+</Example>
+
+```tsx
+<Button variant="ghost" color="secondary">Secondary</Button>
+```
+
+## Rozmiary
+
+Rozmiar `md` pasuje do większości formularzy. Użyj `size`, aby dopasować wielkość przycisku do sąsiednich kontrolek.
+
+<Example>
+  <Button size="xs">XS</Button>
+  <Button size="sm">SM</Button>
+  <Button size="md">MD</Button>
+  <Button size="lg">LG</Button>
+  <Button size="xl">XL</Button>
+</Example>
+
+```tsx
+<Button size="xs">XS</Button>
+<Button size="xl">XL</Button>
+```
+
+## Ikony
+
+Podaj nazwę ikony w `icon`, aby wyświetlić ją przed etykietą. Obiekt z polami `start` i `end` pozwala wybrać pozycję. Przyciskowi z samą ikoną nadaj nazwę akcji przez `aria-label`.
+
+<Example>
+  <Button icon="rocket">Uruchom</Button>
+  <Button icon={{ end: "rocket" }}>Wystrzel</Button>
+  <Button icon="rocket" aria-label="Wystrzel rakietę" />
+</Example>
+
+```tsx
+<Button icon="rocket">Uruchom</Button>
+<Button icon={{ end: "rocket" }}>Wystrzel</Button>
+```
+
+## Stan wyłączony
+
+Ustaw `disabled`, gdy akcja jest chwilowo niedostępna, np. podczas zapisywania formularza. Wyłączony przycisk nie reaguje na kliknięcia ani aktywację klawiaturą.
+
+<Example>
+  <Button disabled>Zapisz</Button>
+</Example>
+
+```tsx
+<Button disabled>Zapisz</Button>
+```
+
+## API
+
+Oprócz poniższych właściwości możesz przekazać standardowe atrybuty i zdarzenia `button`, np. `disabled`, `name` i `onClick`.
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Etykieta wyświetlana, gdy `children` ma wartość `null` lub `undefined`. |
+| `icon` | `string \| { start?: string; end?: string }` | — | Ikona przed etykietą lub po niej. |
+| `color` | `primary \| secondary \| success \| info \| warning \| error` | `primary` | Kolor akcentowy. |
+| `variant` | `solid \| outline \| soft \| subtle \| ghost` | `solid` | Wygląd komponentu. |
+| `size` | `xs \| sm \| md \| lg \| xl` | `md` | Rozmiar komponentu. |
+| `square` | `boolean` | automatycznie | Zwarty układ używany domyślnie przez przyciski z samą ikoną. |
+| `block` | `boolean` | — | Wypełnia dostępną szerokość. |
+| `children` | `ReactNode` | — | Zawartość przycisku. |
+| `type` | `button \| submit \| reset` | `button` | Typ przycisku. |

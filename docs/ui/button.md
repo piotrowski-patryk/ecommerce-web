@@ -78,7 +78,7 @@ nie gwarantuje ich nadpisania.
 
 Rozmiary tekstu, odstępów i ikon oparto na
 [Button z Nuxt UI v4](https://github.com/nuxt/ui/blob/v4/src/theme/button.ts).
-Kolory pochodzą z globalnego `src/styles/theme.css`. To zgodność
+Kolory pochodzą z globalnego `src/app/globals.css`. To zgodność
 tych stylów i opisanych poniżej propsów, a nie pełne API `UButton`:
 komponent nie dodaje `loadingAuto`, avatarów ani grup przycisków. Przycisk z samą ikoną
 automatycznie otrzymuje styl `square`.

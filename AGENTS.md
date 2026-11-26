@@ -1,3 +1,22 @@
+## Organizacja plików — colocation
+
+Pliki używane wyłącznie przez daną trasę lub obszar aplikacji przechowuj przy
+nim w `src/app/`. Dotyczy to komponentów, funkcji pomocniczych, danych, stylów
+i treści, w tym plików MDX. Korzystaj z prywatnych folderów, takich jak
+`_components`, `_lib` i `_content`, aby oddzielić te zasoby od routingu.
+Przykład: treści dokumentacji przechowuj w `src/app/docs/_content/`.
+
+Poza `src/app/` umieszczaj zasoby współdzielone przez różne obszary aplikacji,
+np. komponenty UI w `src/components/ui/` i wspólne funkcje w `src/lib/`.
+Pliki wymagane przez konwencje narzędzi umieszczaj w wymaganych lokalizacjach,
+np. `src/mdx-components.tsx`. Nie przenoś istniejących plików niezwiązanych
+z wykonywanym zadaniem wyłącznie w celu dostosowania ich do tej zasady.
+
+## Style i warianty
+
+Używaj `cva` wyłącznie wtedy, gdy komponent wymaga wariantów stylów.
+Dla stałych stylów stosuj klasy Tailwind bezpośrednio w `className`.
+
 ## Wspólne komponenty formularzy
 
 W ekranach aplikacji używaj `Input` z `src/components/ui/input.tsx` dla typów `text`,

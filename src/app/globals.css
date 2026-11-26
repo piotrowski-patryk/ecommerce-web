@@ -1,4 +1,22 @@
+@import "tailwindcss";
+@import "./prose.css" layer(components);
+
+@import "../styles/forms.css";
+@import "../styles/quantity-counter.css";
+@import "../styles/status-indicators.css";
+@import "../styles/info-card.css";
+@import "../styles/list-states.css";
+@import "../styles/modal.css";
+
+:root {
+  color-scheme: light dark;
+  --header-height: 4rem;
+}
+
 @theme inline {
+  --font-sans: var(--font-poppins);
+
+  /* Semantic colors */
   --color-primary: light-dark(#17131f, #f4f2f7);
   --color-secondary: light-dark(#6f6b78, #b3afbc);
   --color-success: light-dark(#15803d, #4ade80);
@@ -7,22 +25,30 @@
   --color-error: light-dark(#c9364f, #fb7185);
 
   /* Text */
-  --text-color-muted: light-dark(#6f6b78, #aaa5b3);
   --text-color-default: light-dark(#272231, #e8e6ee);
+  --text-color-muted: light-dark(#6f6b78, #aaa5b3);
   --text-color-strong: light-dark(#17131f, #faf9fc);
   --text-color-inverted: light-dark(#ffffff, #17131f);
 
   /* Background */
-  --background-color-muted: light-dark(#f4f5f7, #1c1824);
   --background-color-default: light-dark(#ffffff, #121016);
+  --background-color-muted: light-dark(#f4f5f7, #1c1824);
   --background-color-strong: light-dark(#272231, #35303f);
   --background-color-inverted: light-dark(#17131f, #f4f2f7);
 
   /* Border */
-  --border-color-muted: light-dark(#f0f0f3, #26212f);
   --border-color-default: light-dark(#e8e9ed, #35303f);
+  --border-color-muted: light-dark(#f0f0f3, #26212f);
   --border-color-strong: light-dark(#8f8f9c, #756e81);
   --border-color-inverted: light-dark(#17131f, #f4f2f7);
+}
 
-  --font-sans: var(--font-poppins);
+@layer base {
+  body {
+    font-size: var(--text-base);
+  }
+}
+
+@utility container {
+  @apply mx-auto w-full max-w-360 px-4 sm:px-6 lg:px-8;
 }

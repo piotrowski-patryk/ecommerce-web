@@ -22,13 +22,17 @@
       "@/*": ["./src/*"]
     }
   },
+  "mdx": {
+    "plugins": ["remark-gfm"]
+  },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "src/app/docs/**/*.mdx"
   ],
   "exclude": ["node_modules"]
 }

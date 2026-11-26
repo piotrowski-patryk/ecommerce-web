@@ -34,7 +34,7 @@
 }
 
 .ui-modal-heading { min-width: 0; }
-.ui-modal-title { font-size: 1.25rem; font-weight: 600; line-height: 1.35; color: var(--text-color-strong); outline: none; }
+.ui-modal-title { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.35; color: var(--text-color-strong); outline: none; }
 .ui-modal-description { margin-top: 0.5rem; color: var(--text-color-muted); font-size: 0.875rem; line-height: 1.6; }
 .ui-modal-close { flex: none; width: 2.25rem; height: 2.25rem; padding: 0.45rem; margin: -0.25rem -0.25rem 0 0; }
 .ui-modal-close svg { width: 100%; height: 100%; }

@@ -1,5 +1,8 @@
 {
   "editor.tabSize": 2,
+  "files.associations": {
+    "*.mdx": "mdx"
+  },
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },

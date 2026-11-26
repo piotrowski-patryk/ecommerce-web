@@ -30,7 +30,7 @@ export const inputStyles = cva(
       },
 
       variant: {
-        outline: "border border-default bg-default has-focus-visible:border-current has-focus-visible:outline-solid",
+        outline: "border border-default has-focus-visible:border-current has-focus-visible:outline-solid",
         soft: "bg-muted has-focus-visible:outline-solid",
         subtle: "border border-default bg-muted has-focus-visible:border-current has-focus-visible:outline-solid",
         ghost: "bg-transparent focus-within:bg-muted has-read-write:hover:bg-muted has-focus-visible:outline-solid",

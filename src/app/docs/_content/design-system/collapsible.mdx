@@ -1,0 +1,81 @@
+import Collapsible from "@/components/ui/collapsible";
+import Example from "../../_components/example";
+
+# Collapsible
+
+Rozwijana sekcja na dodatkowe informacje, np. o dostawie lub zwrotach.
+
+## Użycie
+
+Podaj etykietę w `label`, a rozwijaną treść umieść między znacznikami `Collapsible`. Domyślnie sekcja jest zamknięta.
+
+<Example>
+  <div className="w-full max-w-lg">
+    <Collapsible label="Szczegóły dostawy">
+      <p>Zamówienie wysyłamy w ciągu dwóch dni roboczych.</p>
+    </Collapsible>
+  </div>
+</Example>
+
+```tsx
+import Collapsible from "@/components/ui/collapsible";
+
+export default function CollapsibleExample() {
+  return (
+    <Collapsible label="Szczegóły dostawy">
+      <p>Zamówienie wysyłamy w ciągu dwóch dni roboczych.</p>
+    </Collapsible>
+  );
+}
+```
+
+## Grupa sekcji
+
+Sekcje w grupie rozwijają się niezależnie. Dodaj `open`, aby od razu pokazać treść wybranej sekcji.
+
+<Example>
+  <div className="w-full max-w-lg divide-y divide-default">
+    <Collapsible label="Szczegóły dostawy">
+      <p>Zamówienie wysyłamy w ciągu dwóch dni roboczych.</p>
+    </Collapsible>
+
+    <Collapsible label="Informacje o zwrocie" open>
+      <p>Instrukcję zwrotu znajdziesz w szczegółach zamówienia.</p>
+    </Collapsible>
+
+    <Collapsible label="Metody płatności">
+      <p>Za zamówienie możesz zapłacić kartą, BLIKIEM lub przelewem.</p>
+    </Collapsible>
+  </div>
+</Example>
+
+```tsx
+<div className="w-full max-w-lg divide-y divide-default">
+  <Collapsible label="Szczegóły dostawy">
+    <p>Zamówienie wysyłamy w ciągu dwóch dni roboczych.</p>
+  </Collapsible>
+
+  <Collapsible label="Informacje o zwrocie" open>
+    <p>Instrukcję zwrotu znajdziesz w szczegółach zamówienia.</p>
+  </Collapsible>
+
+  <Collapsible label="Metody płatności">
+    <p>Za zamówienie możesz zapłacić kartą, BLIKIEM lub przelewem.</p>
+  </Collapsible>
+</div>
+```
+
+## Dostępność
+
+Przejdź do etykiety klawiszem Tab i naciśnij Enter lub Spację, aby otworzyć albo zamknąć sekcję. Strzałka wskazuje stan sekcji. Przy włączonej preferencji ograniczonego ruchu zmienia kierunek bez animacji.
+
+## API
+
+Komponent przekazuje standardowe atrybuty do elementu `<details>`.
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `label` | `string` | wymagane | Etykieta klikalnego wiersza `<summary>`. |
+| `children` | `ReactNode` | — | Treść widoczna po rozwinięciu. |
+| `open` | `boolean` | `false` | Wyświetla sekcję jako otwartą. |
+| `className` | `string` | — | Dodaje klasy do głównego elementu `<details>`. |

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @import "./prose.css" layer(components);
 
 @import "../styles/forms.css";

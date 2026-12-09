@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import "./list-states.css";
 
 export type ListFeedbackAction =
   | { label: string; onClick: () => void; href?: never }

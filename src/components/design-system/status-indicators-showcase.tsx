@@ -26,7 +26,7 @@ export function StatusIndicatorsShowcase() {
         </DesignSystemSpecimen>
         <DesignSystemSpecimen name="Obok tytułu" details="Układ zawija się na wąskim ekranie">
           <div className="flex max-w-72 flex-wrap items-start gap-2 rounded-xl border border-default p-3">
-            <h3 className="min-w-0 flex-1 text-base font-medium text-strong">
+            <h3 className="min-w-0 flex-1">
               Zamówienie NEO-2094
             </h3>
             <StatusBadge label="Dostarczono" variant="success" withDot />

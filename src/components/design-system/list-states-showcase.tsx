@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DesignSystemSection } from "@/components/design-system/section";
 import { DesignSystemSpecimen } from "@/components/design-system/specimen";
-import { Input } from "@/components/ui/input";
+import Input from "@/components/ui/input";
 import { ListFeedback, ListSkeleton, ListState } from "@/components/ui/list-states";
 
 type DemoMode = "loading" | "error" | "empty" | "no-results" | "data" | "refreshing" | "refresh-error";
@@ -49,8 +49,8 @@ export function ListStatesShowcase() {
     <>
       <div className="border-t border-default pt-14">
         <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-primary uppercase">Design system / 06</p>
-        <h2 className="text-4xl font-semibold text-strong sm:text-5xl">Stany list</h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+        <h2 className="text-4xl sm:text-5xl">Stany list</h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted">
           Jedna decyzja o tym, co pokazać, i osobne widoki dla pustej listy, ładowania oraz błędu.
           Makiety produktów, koszyka, zamówień i powiadomień wyznaczają rytm tych przykładów.
         </p>
@@ -72,7 +72,16 @@ export function ListStatesShowcase() {
           </DesignSystemSpecimen>
           <DesignSystemSpecimen name="Wyszukiwanie" details="Osobny komunikat dla aktywnego filtra">
             <div className="space-y-4">
-              <Input type="search" name="list-demo-search" label="Szukaj produktów" value={query} onChange={(event) => setQuery(event.target.value)} />
+              <div>
+                <label htmlFor="list-demo-search" className="mb-2 block font-medium text-strong">Szukaj produktów</label>
+                <Input
+                  id="list-demo-search"
+                  name="list-demo-search"
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+              </div>
               {query ? (
                 <ListFeedback kind="no-results" icon={<StateIcon name="search" />} title="Nie znaleźliśmy pasujących produktów" description={`Spróbuj zmienić hasło „${query}” lub usuń wybrane filtry.`} action={{ label: "Wyczyść wyszukiwanie", onClick: () => setQuery("") }} />
               ) : (
@@ -106,7 +115,15 @@ export function ListStatesShowcase() {
         <div className="rounded-2xl border border-default p-4 sm:p-6">
           <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Wybierz stan przykładowej listy">
             {modes.map(({ value, label }) => (
-              <button className="ui-list-demo-switch" data-active={mode === value} key={value} type="button" aria-pressed={mode === value} onClick={() => selectMode(value)}>{label}</button>
+              <button
+                key={value}
+                type="button"
+                aria-pressed={mode === value}
+                onClick={() => selectMode(value)}
+                className="cursor-pointer rounded-full border border-default bg-default px-3 py-2 text-[0.8125rem] text-default hover:bg-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-inverted"
+              >
+                {label}
+              </button>
             ))}
           </div>
           <ListState

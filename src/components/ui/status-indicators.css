@@ -41,18 +41,10 @@
     border-radius: 999px;
     padding: 0.25rem 0.75rem;
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     line-height: 1.25rem;
     white-space: normal;
     overflow-wrap: anywhere;
-  }
-
-  .ui-status-badge-dot {
-    width: 0.4375rem;
-    height: 0.4375rem;
-    flex: none;
-    border-radius: 50%;
-    background: currentColor;
   }
 
   .ui-count-badge {
@@ -61,7 +53,7 @@
     border-radius: 999px;
     padding: 0 0.3rem;
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;

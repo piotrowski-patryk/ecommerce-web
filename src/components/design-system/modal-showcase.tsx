@@ -26,8 +26,8 @@ export function ModalShowcase() {
     <>
       <div className="border-t border-default pt-14">
         <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-primary uppercase">Design system / 07</p>
-        <h2 className="text-4xl font-semibold text-strong sm:text-5xl">Modal</h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+        <h2 className="text-4xl sm:text-5xl">Modal</h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted">
           Jedno miejsce na ważną informację lub potwierdzenie. Otwórz przykład, przejdź po nim klawiszem Tab i zamknij klawiszem Escape.
         </p>
       </div>
@@ -85,7 +85,7 @@ export function ModalShowcase() {
         <div className="space-y-5">
           {Array.from({ length: 8 }, (_, index) => (
             <section key={index}>
-              <h3 className="font-semibold text-strong">Etap {index + 1}</h3>
+              <h3>Etap {index + 1}</h3>
               <p className="mt-1 text-sm text-muted">Po złożeniu zamówienia otrzymasz wiadomość z potwierdzeniem i dalszymi informacjami o przesyłce. Numer śledzenia znajdziesz również w szczegółach zamówienia.</p>
             </section>
           ))}

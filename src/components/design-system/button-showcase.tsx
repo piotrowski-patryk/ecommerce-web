@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DesignSystemSection } from "@/components/design-system/section";
 import { DesignSystemSpecimen } from "@/components/design-system/specimen";
 import Button from "@/components/ui/button";
@@ -20,7 +20,12 @@ const colorLabels = {
 
 export function ButtonShowcase() {
   const [count, setCount] = useState(0);
-  const [timeoutKey, setTimeoutKey] = useState(0);
+  const [remaining, setRemaining] = useState(10);
+  useEffect(() => {
+    if (remaining === 0) return;
+    const timer = setTimeout(() => setRemaining(remaining - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [remaining]);
 
   return (
     <>
@@ -28,8 +33,8 @@ export function ButtonShowcase() {
         <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-primary uppercase">
           Design system / 02
         </p>
-        <h2 className="text-4xl font-semibold text-strong sm:text-5xl">Przyciski systemowe</h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+        <h2 className="text-4xl sm:text-5xl">Przyciski systemowe</h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted">
           Warianty wspólnego przycisku dla działań w sklepie. Sprawdź rozmiary,
           ikony i stany, a następnie użyj tego samego komponentu na ekranach aplikacji.
         </p>
@@ -72,7 +77,7 @@ export function ButtonShowcase() {
           <DesignSystemSpecimen name="Treść i ikony" details="Ikona z lewej, z prawej i bez etykiety">
             <div className="flex flex-wrap items-center gap-3">
               <Button icon="shopping-bag">Dodaj do koszyka</Button>
-              <Button variant="outline" trailingIcon="menu">Więcej opcji</Button>
+              <Button variant="outline" icon={{ end: "menu" }}>Więcej opcji</Button>
               <Button variant="soft" icon="menu" aria-label="Otwórz menu" />
             </div>
           </DesignSystemSpecimen>
@@ -86,9 +91,9 @@ export function ButtonShowcase() {
           <DesignSystemSpecimen name="Stany" details="disabled · loading · odliczanie">
             <div className="flex flex-wrap items-center gap-3">
               <Button disabled>Nieaktywny</Button>
-              <Button loading>Zapisywanie</Button>
-              <Button key={timeoutKey} timeout={10}>Poczekaj</Button>
-              <Button variant="outline" onClick={() => setTimeoutKey((key) => key + 1)}>
+              <Button disabled aria-busy="true" icon="loader-circle">Zapisywanie</Button>
+              <Button disabled={remaining > 0}>{remaining ? `Poczekaj (${remaining} s)` : "Gotowe"}</Button>
+              <Button variant="outline" onClick={() => setRemaining(10)}>
                 Uruchom odliczanie ponownie
               </Button>
             </div>

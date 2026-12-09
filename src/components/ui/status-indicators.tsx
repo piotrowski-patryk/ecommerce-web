@@ -1,3 +1,5 @@
+import "./status-indicators.css";
+
 export type StatusVariant = "neutral" | "info" | "success" | "attention";
 
 type SharedProps = {
@@ -18,7 +20,7 @@ export function StatusBadge({
 }: StatusBadgeProps) {
   return (
     <span className={`ui-status-badge ${className}`} data-variant={variant}>
-      {withDot && <span className="ui-status-badge-dot" aria-hidden="true" />}
+      {withDot && <span className="size-1.75 flex-none rounded-full bg-current" aria-hidden="true" />}
       <span>{label}</span>
     </span>
   );

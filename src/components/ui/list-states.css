@@ -32,9 +32,7 @@
   .ui-list-feedback-icon svg { width: 2rem; height: 2rem; }
   .ui-list-feedback-title {
     max-width: 34rem;
-    color: var(--text-color-strong);
     font-size: 1.25rem;
-    font-weight: 600;
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
@@ -58,7 +56,7 @@
     background: var(--color-primary);
     color: var(--text-color-inverted);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
     text-decoration: none;
   }
@@ -113,20 +111,7 @@
   }
   .ui-list-refresh-dot { width: 0.5rem; height: 0.5rem; flex: none; border-radius: 50%; background: var(--color-primary); }
   .ui-list-refresh-error { flex-wrap: wrap; color: var(--text-color-strong); }
-  .ui-list-refresh button { border: 0; background: none; color: var(--color-primary); font-weight: 600; text-decoration: underline; cursor: pointer; }
-
-  .ui-list-demo-switch {
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--border-color-default);
-    border-radius: 999px;
-    background: var(--background-color-default);
-    color: var(--text-color-default);
-    font-size: 0.8125rem;
-    cursor: pointer;
-  }
-  .ui-list-demo-switch:hover { background: var(--background-color-muted); }
-  .ui-list-demo-switch[data-active="true"] { border-color: var(--color-primary); background: var(--color-primary); color: var(--text-color-inverted); }
-  .ui-list-demo-switch:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+  .ui-list-refresh button { border: 0; background: none; color: var(--color-primary); font-weight: var(--font-weight-semibold); text-decoration: underline; cursor: pointer; }
 
   @keyframes ui-list-skeleton-shimmer { to { background-position-x: -200%; } }
 

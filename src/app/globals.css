@@ -1,55 +1,63 @@
 @import "tailwindcss";
 
-@import "./prose.css" layer(components);
-
-@import "../styles/forms.css";
-@import "../styles/quantity-counter.css";
-@import "../styles/status-indicators.css";
-@import "../styles/info-card.css";
-@import "../styles/list-states.css";
-@import "../styles/modal.css";
-
-:root {
-  color-scheme: light dark;
-  --header-height: 4rem;
+@font-face {
+  font-family: "Geist Sans";
+  src: url("../assets/fonts/geist-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-@theme inline {
-  --font-sans: var(--font-poppins);
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 
-  /* Semantic colors */
-  --color-primary: light-dark(#17131f, #f4f2f7);
-  --color-secondary: light-dark(#6f6b78, #b3afbc);
-  --color-success: light-dark(#15803d, #4ade80);
-  --color-info: light-dark(#2563eb, #60a5fa);
-  --color-warning: light-dark(#a16207, #facc15);
-  --color-error: light-dark(#c9364f, #fb7185);
+@theme static {
+  /* Fonts */
+  --font-sans: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 
-  /* Text */
-  --text-color-default: light-dark(#272231, #e8e6ee);
-  --text-color-muted: light-dark(#6f6b78, #aaa5b3);
-  --text-color-strong: light-dark(#17131f, #faf9fc);
-  --text-color-inverted: light-dark(#ffffff, #17131f);
+  /* Layout */
+  --spacing-header: 4rem;
+  --container-page: 90.5rem;
 
-  /* Background */
-  --background-color-default: light-dark(#ffffff, #121016);
-  --background-color-muted: light-dark(#f4f5f7, #1c1824);
-  --background-color-strong: light-dark(#272231, #35303f);
-  --background-color-inverted: light-dark(#17131f, #f4f2f7);
+  /* Colors */
+  --text-color-default: light-dark(#302d39, #d6d6d6);
+  --text-color-muted: light-dark(#6b6a7c, #a1a1a1);
+  --text-color-strong: light-dark(#17141f, #ededed);
+  --text-color-inverted: var(--background-color-default);
 
-  /* Border */
-  --border-color-default: light-dark(#e8e9ed, #35303f);
-  --border-color-muted: light-dark(#f0f0f3, #26212f);
-  --border-color-strong: light-dark(#8f8f9c, #756e81);
-  --border-color-inverted: light-dark(#17131f, #f4f2f7);
+  --background-color-default: light-dark(#ffffff, #0a0a0a);
+  --background-color-muted: light-dark(#f2f2f2, #1a1a1a);
+  --background-color-strong: #363636;
+  --background-color-inverted: var(--text-color-strong);
+
+  --border-color-default: light-dark(#e5e5e5, #292929);
+  --border-color-muted: light-dark(#ebebeb, #1f1f1f);
+  --border-color-strong: #8f8f8f;
+  --border-color-inverted: var(--text-color-strong);
+
+  --color-primary: var(--text-color-strong);
+  --color-secondary: var(--text-color-muted);
+  --color-success: light-dark(#008236, #05df72);
+  --color-info: light-dark(#1447e6, #51a2ff);
+  --color-warning: light-dark(#bb4d00, #ffb900);
+  --color-error: light-dark(#c10007, #ff6467);
 }
 
 @layer base {
-  body {
-    font-size: var(--text-base);
+  :root {
+    background-color: var(--background-color-default);
+    color: var(--text-color-default);
+    color-scheme: light dark;
   }
-}
 
-@utility container {
-  @apply mx-auto w-full max-w-360 px-4 sm:px-6 lg:px-8;
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: var(--font-weight-medium);
+    color: var(--text-color-strong);
+  }
 }

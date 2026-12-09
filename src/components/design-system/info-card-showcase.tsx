@@ -14,8 +14,8 @@ export function InfoCardShowcase() {
         <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-primary uppercase">
           Design system / 05
         </p>
-        <h2 className="text-4xl font-semibold text-strong sm:text-5xl">Karty informacyjne</h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+        <h2 className="text-4xl sm:text-5xl">Karty informacyjne</h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted">
           Jeden układ dla danych zamówienia, adresu i nawigacji. Sprawdź linki oraz
           akcję klawiaturą lub klikając cały wiersz.
         </p>

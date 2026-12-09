@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, MouseEventHandler, ReactNode } from "react";
+import "./info-card.css";
 
 export type InfoCardProps = {
   children: ReactNode;
@@ -56,8 +57,8 @@ export function InfoRow(props: InfoRowProps) {
     <>
       {icon && <span className="ui-info-row-icon" aria-hidden="true">{icon}</span>}
       {image && <span className="ui-info-row-image">{image}</span>}
-      <span className="ui-info-row-main">
-        <span className="ui-info-row-copy">
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="grid min-w-0 flex-[1_1_10rem] gap-[0.2rem]">
           <span className="ui-info-row-title">{title}</span>
           {description && <span className="ui-info-row-description">{description}</span>}
         </span>
@@ -65,7 +66,7 @@ export function InfoRow(props: InfoRowProps) {
       </span>
       {showChevron && (props.kind === "link" || props.kind === "button") && (
         <svg
-          className="ui-info-row-chevron"
+          className="size-4 flex-none text-muted"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

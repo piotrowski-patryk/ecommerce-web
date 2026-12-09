@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from "react";
 import Button from "@/components/ui/button";
+import "./modal.css";
 
 export type ModalProps = {
   open: boolean;
@@ -85,11 +86,12 @@ export function Modal({
           <Button
             variant="ghost"
             size="sm"
-            className="ui-modal-close"
+            square
+            className="-mt-1 -mr-1 size-9 shrink-0 p-[0.45rem]!"
             aria-label="Zamknij okno"
             onClick={onClose}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <svg className="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <path d="M5 5 19 19M19 5 5 19" />
             </svg>
           </Button>

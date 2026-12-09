@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { DesignSystemSection } from "@/components/design-system/section";
 import { DesignSystemSpecimen } from "@/components/design-system/specimen";
-import { Input } from "@/components/ui/input";
+import Input from "@/components/ui/input";
 import { RadioGroup } from "@/components/ui/radio-group";
 import Button from "@/components/ui/button";
 
@@ -49,8 +49,8 @@ export function FormShowcase() {
         <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-primary uppercase">
           Design system / 03
         </p>
-        <h2 className="text-4xl font-semibold text-strong sm:text-5xl">Pola formularza</h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+        <h2 className="text-4xl sm:text-5xl">Pola formularza</h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted">
           Pola i wybory potrzebne na ekranach logowania, wyszukiwania, produktu oraz zamówienia.
           Kliknij kontrolki, aby sprawdzić ich zachowanie.
         </p>
@@ -58,53 +58,55 @@ export function FormShowcase() {
 
       <DesignSystemSection id="text-inputs-heading" title="Pola tekstowe">
         <div className="overflow-hidden rounded-2xl border border-default">
-          <DesignSystemSpecimen name="E-mail" details="Logowanie · ikona z lewej">
+          <DesignSystemSpecimen name="E-mail" details="Pole wymagane">
+            <label htmlFor="demo-email" className="block">Adres e-mail</label>
             <Input
               type="email"
               name="demo-email"
-              label="Adres e-mail"
+              id="demo-email"
               placeholder="you@example.com"
               autoComplete="email"
               required
-              leadingIcon={<MailIcon />}
             />
           </DesignSystemSpecimen>
-          <DesignSystemSpecimen name="Hasło" details="Wbudowany przycisk pokaż / ukryj">
+          <DesignSystemSpecimen name="Hasło" details="Pole typu password">
+            <label htmlFor="demo-password" className="block">Hasło</label>
             <Input
               type="password"
               name="demo-password"
-              label="Hasło"
+              id="demo-password"
               placeholder="Wpisz hasło"
               autoComplete="current-password"
               required
-              leadingIcon={<LockIcon />}
             />
           </DesignSystemSpecimen>
           <DesignSystemSpecimen name="Wyszukiwanie" details="Pole typu search">
+            <label htmlFor="demo-search" className="block">Szukaj produktów</label>
             <Input
               type="search"
               name="demo-search"
-              label="Szukaj produktów"
+              id="demo-search"
               placeholder="Moda męska"
-              leadingIcon={<SearchIcon />}
             />
           </DesignSystemSpecimen>
           <DesignSystemSpecimen name="Tekst" details="Kod promocyjny · bez ikony">
+            <label htmlFor="demo-promo" className="block">Kod promocyjny</label>
             <Input
               type="text"
               name="demo-promo"
-              label="Kod promocyjny"
+              id="demo-promo"
               placeholder="Dodaj kod"
               autoComplete="off"
             />
           </DesignSystemSpecimen>
           <DesignSystemSpecimen name="Ikona po prawej" details="Opcjonalny element dekoracyjny">
+            <label htmlFor="demo-reference" className="block">Numer referencyjny</label>
             <Input
               type="text"
               name="demo-reference"
-              label="Numer referencyjny"
+              id="demo-reference"
+              icon={{ end: "shopping-bag" }}
               placeholder="Wpisz numer"
-              trailingIcon={<TicketIcon />}
             />
           </DesignSystemSpecimen>
         </div>
@@ -160,35 +162,24 @@ export function FormShowcase() {
 
       <DesignSystemSection id="field-states-heading" title="Stany i komunikaty">
         <div className="grid gap-6 rounded-2xl border border-default p-5 sm:grid-cols-2 sm:p-8">
-          <Input
-            type="email"
-            name="demo-error"
-            label="E-mail z błędem"
-            defaultValue="niepoprawny-adres"
-            error="Wpisz poprawny adres e-mail."
-            required
-          />
-          <Input
-            type="text"
-            name="demo-hint"
-            label="Pole z podpowiedzią"
-            placeholder="Wpisz tekst"
-            hint="Podpowiedź pozostaje powiązana z polem."
-          />
-          <Input
-            type="text"
-            name="demo-disabled"
-            label="Pole nieaktywne"
-            defaultValue="Niedostępne"
-            disabled
-          />
-          <Input
-            type="text"
-            name="demo-readonly"
-            label="Tylko do odczytu"
-            defaultValue="NEO-2094"
-            readOnly
-          />
+          <div>
+            <label htmlFor="demo-error" className="block">E-mail z błędem</label>
+            <Input id="demo-error" name="demo-error" type="email" defaultValue="niepoprawny-adres" required aria-invalid="true" aria-describedby="demo-error-message" />
+            <p id="demo-error-message">Wpisz poprawny adres e-mail.</p>
+          </div>
+          <div>
+            <label htmlFor="demo-hint" className="block">Pole z podpowiedzią</label>
+            <Input id="demo-hint" name="demo-hint" placeholder="Wpisz tekst" aria-describedby="demo-hint-message" />
+            <p id="demo-hint-message">Podpowiedź pozostaje powiązana z polem.</p>
+          </div>
+          <div>
+            <label htmlFor="demo-disabled" className="block">Pole nieaktywne</label>
+            <Input id="demo-disabled" name="demo-disabled" defaultValue="Niedostępne" disabled />
+          </div>
+          <div>
+            <label htmlFor="demo-readonly" className="block">Tylko do odczytu</label>
+            <Input id="demo-readonly" name="demo-readonly" defaultValue="NEO-2094" readOnly />
+          </div>
           <div className="sm:col-span-2">
             <RadioGroup
               name="demo-radio-error"
@@ -238,22 +229,6 @@ export function FormShowcase() {
       </DesignSystemSection>
     </>
   );
-}
-
-function MailIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3" /><path d="m4.5 7 7.5 6 7.5-6" /></svg>;
-}
-
-function LockIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>;
-}
-
-function SearchIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>;
-}
-
-function TicketIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Z" /><path d="M12 6v12" strokeDasharray="2 2" /></svg>;
 }
 
 function PaymentCardIcon() {

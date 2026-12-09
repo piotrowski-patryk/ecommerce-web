@@ -42,7 +42,7 @@ export const buttonStyles = cva(
         xs: "text-xs gap-1 p-1",
         sm: "text-xs gap-1.5 p-1.5",
         md: "text-sm gap-1.5 p-1.5",
-        lg: "text-sm gap-2 p-2",
+        lg: "text-base/5 gap-2 p-2",
         xl: "text-base gap-2 p-2",
       },
 

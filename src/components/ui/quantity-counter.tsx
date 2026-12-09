@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import "./quantity-counter.css";
 
 export type QuantityCounterProps = {
   value: number;
@@ -67,7 +68,7 @@ export function QuantityCounter({
           </svg>
         </span>
       </button>
-      <output className="ui-quantity-counter-value" aria-live="polite" aria-atomic="true">
+      <output className="inline-grid min-h-11 min-w-11 place-items-center px-1 text-base/none font-medium tabular-nums" aria-live="polite" aria-atomic="true">
         <span className="ui-quantity-counter-number">{value}</span>
         {pending && (
           <>

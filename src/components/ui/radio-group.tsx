@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
+import "./radio-group.css";
 
 export type RadioOption = {
   value: string;
@@ -48,15 +49,15 @@ export function RadioGroup({
 
   return (
     <fieldset
-      className={`ui-radio-group ${className ?? ""}`}
+      className={`ui-radio-group min-w-0 ${className ?? ""}`}
       disabled={disabled}
       data-invalid={Boolean(error)}
       aria-invalid={error ? true : undefined}
       aria-describedby={describedBy}
     >
-      <legend className="ui-field-label">
+      <legend className="mb-[0.65rem] block text-base/6 font-medium text-strong">
         {legend}
-        {required && <span className="ui-field-required" aria-hidden="true"> *</span>}
+        {required && <span className="text-error" aria-hidden="true"> *</span>}
       </legend>
       <div className={`ui-radio-options ui-radio-options--${variant}`}>
         {options.map((option, index) => {
@@ -65,7 +66,7 @@ export function RadioGroup({
           const trailingId = variant === "card" && option.trailingText ? `${optionId}-trailing` : undefined;
           const optionDescribedBy = [descriptionId, trailingId, describedBy].filter(Boolean).join(" ") || undefined;
           return (
-            <div className="ui-radio-option" key={option.value}>
+            <div className="relative" key={option.value}>
               <input
                 id={optionId}
                 className="ui-radio-input"
@@ -95,11 +96,11 @@ export function RadioGroup({
                   <>
                     {option.icon && <span className="ui-radio-card-icon" aria-hidden="true">{option.icon}</span>}
                     <span className="ui-radio-card-copy">
-                      <span className="ui-radio-card-title">{option.label}</span>
+                      <span className="text-base/6 font-medium">{option.label}</span>
                       {option.description && <span id={descriptionId} className="ui-radio-card-description">{option.description}</span>}
                     </span>
                     <span className="ui-radio-card-aside">
-                      {option.trailingText && <span id={trailingId} className="ui-radio-card-trailing">{option.trailingText}</span>}
+                      {option.trailingText && <span id={trailingId} className="text-right text-base/6 font-medium text-strong">{option.trailingText}</span>}
                       <span className="ui-radio-indicator" aria-hidden="true"><CheckIcon /></span>
                     </span>
                   </>
@@ -109,8 +110,8 @@ export function RadioGroup({
           );
         })}
       </div>
-      {hint && <p id={hintId} className="ui-field-hint">{hint}</p>}
-      {error && <p id={errorId} className="ui-field-error">{error}</p>}
+      {hint && <p id={hintId} className="mt-2 text-sm/5 text-muted">{hint}</p>}
+      {error && <p id={errorId} className="mt-2 text-sm/5 text-error">{error}</p>}
     </fieldset>
   );
 }

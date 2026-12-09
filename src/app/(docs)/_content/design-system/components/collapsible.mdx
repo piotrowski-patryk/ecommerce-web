@@ -1,0 +1,48 @@
+---
+title: 'Collapsible'
+description: 'Rozwijana sekcja dodatkowej treści lub zagnieżdżonej nawigacji.'
+---
+
+import Example from "@/app/(docs)/_components/example";
+import Collapsible from "@/components/ui/collapsible";
+
+## Użycie
+
+Podaj w `label` nazwę treści widocznej po rozwinięciu. Ustaw `open`, aby sekcja była początkowo rozwinięta. Użyj tego samego `name` dla kilku sekcji, gdy jednocześnie może być rozwinięta tylko jedna.
+
+<Example>
+  <div className="w-full max-w-lg divide-y divide-default">
+    <Collapsible name="order-help-example" label="Szczegóły dostawy" open>
+      <p>Przewidywany termin znajdziesz w podsumowaniu zamówienia.</p>
+    </Collapsible>
+    <Collapsible name="order-help-example" label="Informacje o zwrocie">
+      <p>Instrukcję zwrotu znajdziesz w szczegółach zamówienia.</p>
+    </Collapsible>
+  </div>
+</Example>
+
+```tsx
+import Collapsible from "@/components/ui/collapsible";
+
+<>
+  <Collapsible name="order-help" label="Szczegóły dostawy" open>
+    <p>Przewidywany termin znajdziesz w podsumowaniu zamówienia.</p>
+  </Collapsible>
+  <Collapsible name="order-help" label="Informacje o zwrocie">
+    <p>Instrukcję zwrotu znajdziesz w szczegółach zamówienia.</p>
+  </Collapsible>
+</>
+```
+
+## API
+
+`Collapsible` przekazuje standardowe propsy, m.in. `onToggle`, do natywnego elementu `<details>`. Etykieta trafia do `<summary>`, który zapewnia obsługę klawiaturą.
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `label` | `string` | wymagany | Etykieta widoczna w nagłówku sekcji. |
+| `children` | `ReactNode` | — | Treść widoczna po rozwinięciu. |
+| `open` | `boolean` | `false` | Ustawia stan rozwinięcia. |
+| `name` | `string` | — | Grupuje sekcje, z których tylko jedna może być rozwinięta. |
+| `className` | `string` | — | Dodaje klasy do elementu `<details>`. |
+| `summaryClassName` | `string` | — | Dodaje klasy do elementu `<summary>`. |

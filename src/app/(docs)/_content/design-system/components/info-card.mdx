@@ -1,0 +1,29 @@
+---
+title: 'InfoCard i InfoRow'
+description: 'Karty i wiersze z informacją, linkiem lub akcją.'
+---
+
+## Użycie
+
+Umieszczaj `InfoRow` bezpośrednio w `InfoCard`, aby separatory pojawiły się między wierszami. Użyj `kind="link"` do nawigacji, `kind="button"` do akcji i wariantu statycznego do wyświetlenia wartości. Do wyboru opcji służy [RadioGroup](/design-system/components/radio-group).
+
+```tsx
+import { InfoCard, InfoRow } from "@/components/ui/info-card";
+
+<InfoCard>
+  <InfoRow title="Forma dostawy" trailing="Kurier" />
+  <InfoRow kind="link" href="/pomoc/zwroty" title="Informacje o zwrotach" />
+</InfoCard>
+```
+
+Obsługę `onClick` przekaż z komponentu klienckiego. Cały wiersz interaktywny jest pojedynczym linkiem lub przyciskiem, więc jego dodatkowe elementy powinny być statyczne.
+
+## API
+
+| Komponent | Prop | Znaczenie |
+| --- | --- | --- |
+| `InfoCard` | `children`, `divided`, `className` | Wiersze, separatory (domyślnie włączone) i klasy kontenera. |
+| `InfoRow` | `title`, `description`, `trailing` | Wymagany tytuł, opcjonalny opis i informacja po prawej. |
+| `InfoRow` | `icon` lub `image` | Jeden element z lewej. Ikona jest dekoracyjna, a obraz zachowuje własny tekst alternatywny. |
+| `InfoRow` | `kind`, `href`, `onClick`, `disabled` | Domyślny `static`. Link wymaga `href`. Przycisk wymaga `onClick` i może być wyłączony. |
+| `InfoRow` | `showChevron`, `aria-label`, `className` | Strzałka (domyślnie dla linku), dostępna nazwa akcji i klasy wiersza. |

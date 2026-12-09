@@ -65,11 +65,14 @@ W nowych ekranach korzystaj ze wspólnych komponentów z `src/components/ui/`. D
 płatność, rozmiar, kolor) używaj `RadioGroup`. Nie kopiuj ich wyglądu i zachowania do komponentów
 konkretnego ekranu.
 
-API, przykłady użycia i zasady walidacji opisuje [dokumentacja pól formularzy](docs/ui/forms.md).
-Wybór rozmiaru, koloru, dostawy i płatności opisuje też [dokumentacja RadioGroup](docs/ui/radio-group.md).
-Warianty oraz stany można obejrzeć po uruchomieniu aplikacji na [`/design-system`](http://localhost:3000/design-system).
-Gdy ekran wymaga kontrolki, której wspólne komponenty nie obsługują, dodaj ją do warstwy UI
-i uzupełnij dokumentację oraz przykłady w design systemie.
+Po uruchomieniu aplikacji otwórz [design system](http://localhost:3030/design-system).
+Zasady walidacji znajdziesz w [poradniku formularzy](http://localhost:3030/design-system/forms),
+a API pojedynczego wyboru w [dokumentacji RadioGroup](http://localhost:3030/design-system/components/radio-group).
+Pliki źródłowe MDX są w [katalogu design systemu](src/app/(docs)/_content/design-system/).
+
+## Praca w repozytorium
+
+Reguły projektu i odnośniki do skilli opisuje [AGENTS.md](AGENTS.md).
 
 ## 📜 Licencja
 

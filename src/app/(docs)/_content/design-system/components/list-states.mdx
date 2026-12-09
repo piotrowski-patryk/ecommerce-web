@@ -1,0 +1,46 @@
+---
+title: 'Stany list'
+description: 'Szkielety, komunikaty i prezentacja stanu listy.'
+---
+
+## Użycie
+
+Przekaż w `itemCount` liczbę elementów wyświetlanych jako `children`. Zachowaj ostatnie poprawne dane w stanie ekranu, aby lista pozostała widoczna podczas odświeżania.
+
+| Warunek w kolejności sprawdzania | Widok |
+| --- | --- |
+| Są dane | `children`, z komunikatem przy odświeżaniu lub jego błędzie. |
+| Trwa ładowanie | `loadingState`. |
+| Pobieranie zakończyło się błędem | `errorState`. |
+| Są aktywne filtry | `noResultsState`. |
+| Brak danych i filtrów | `emptyState`. |
+
+```tsx
+import { ListFeedback, ListSkeleton, ListState } from "@/components/ui/list-states";
+
+<ListState
+  itemCount={products.length}
+  isLoading={isLoading}
+  hasError={Boolean(error)}
+  hasActiveFilters={Boolean(query)}
+  loadingState={<ListSkeleton variant="product" label="Ładowanie produktów…" />}
+  emptyState={<ListFeedback kind="empty" title="Brak produktów" />}
+  noResultsState={<ListFeedback kind="no-results" title="Brak wyników" />}
+  errorState={<ListFeedback kind="error" title="Nie udało się pobrać produktów" />}
+>
+  <ProductGrid products={products} />
+</ListState>
+```
+
+Obsługę ponowienia i inne callbacki przekazuj z komponentu klienckiego.
+
+## API
+
+| Element | Parametry | Znaczenie |
+| --- | --- | --- |
+| `ListState` | `itemCount`, `isLoading`, `hasError`, `hasActiveFilters` | Dane wejściowe do wyboru widoku. Filtry są domyślnie nieaktywne. |
+| `ListState` | `children`, `loadingState`, `errorState`, `noResultsState`, `emptyState` | Zawartość poszczególnych widoków. |
+| `ListState` | `onRetry`, `refreshingLabel`, `refreshErrorLabel`, `className` | Opcjonalna akcja ponowienia, treść komunikatów i klasy kontenera. |
+| `ListFeedback` | `kind`, `title`, `description`, `icon`, `action`, `className` | Wymaga rodzaju (`empty`, `no-results` lub `error`) i tytułu. Akcja przyjmuje `label` oraz `href` albo `onClick`. |
+| `ListSkeleton` | `variant`, `count`, `label`, `className` | Wariant `row`, `product` lub `order`. Liczba pozycji to domyślnie 3, z limitem 12. |
+| `resolveListView` | `itemCount`, `isLoading`, `hasError`, `hasActiveFilters` | Zwraca nazwę widoku zgodnie z kolejnością powyżej. |

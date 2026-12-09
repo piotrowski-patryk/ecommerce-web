@@ -8,7 +8,7 @@ import Icon from "@/components/ui/icon";
 
 ## Użycie
 
-W `name` podaj nazwę pliku z `src/assets/icons/` bez rozszerzenia `.svg`. Nowe pliki z tego katalogu są automatycznie dostępne w rejestrze. Przy dodawaniu pliku sprawdź jego `viewBox` i dopasowanie obrysu do koloru tekstu.
+W `name` podaj nazwę pliku z `src/assets/icons/` bez rozszerzenia `.svg`. Turbopack ładuje SVG jako tekst przez `?raw` i rejestruje nowe pliki automatycznie. Przy dodawaniu pliku zachowaj poprawny `viewBox` i użyj obrysu zgodnego z `currentColor`.
 
 <Example>
   <Icon name="shopping-bag" />

@@ -1,0 +1,65 @@
+---
+title: 'Button'
+description: 'Przycisk do uruchamiania akcji i wysyłania formularzy.'
+---
+
+import Example from "@/app/(docs)/_components/example";
+import Button from "@/components/ui/button";
+
+## Użycie
+
+W formularzu ustaw `type="submit"` na przycisku wysyłającym dane. Ustaw `disabled`, gdy akcja jest niedostępna. Do nawigacji użyj `Link`. Jeśli link ma wyglądać jak przycisk, zastosuj `buttonStyles`.
+
+<Example>
+  <Button type="submit">Zapisz zmiany</Button>
+</Example>
+
+```tsx
+import Button from "@/components/ui/button";
+
+<Button type="submit">Zapisz zmiany</Button>
+```
+
+## Warianty
+
+Użyj `solid` dla głównej akcji, `outline` dla akcji pomocniczej, a `ghost` dla akcji o mniejszym nacisku wizualnym. `soft` dodaje delikatne tło, a `subtle` łączy je z obramowaniem.
+
+<Example>
+  <Button variant="solid">Solid</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="soft">Soft</Button>
+  <Button variant="subtle">Subtle</Button>
+  <Button variant="ghost">Ghost</Button>
+</Example>
+
+## Ikony
+
+Jeśli przycisk zawiera samą [ikonę](/design-system/components/icon), nazwij akcję przez `aria-label`.
+
+<Example>
+  <Button icon="shopping-bag">Dodaj do koszyka</Button>
+  <Button icon="shopping-bag" aria-label="Otwórz koszyk" />
+</Example>
+
+```tsx
+<Button icon="shopping-bag">Dodaj do koszyka</Button>
+<Button icon="shopping-bag" aria-label="Otwórz koszyk" />
+```
+
+## API
+
+`Button` przyjmuje standardowe propsy elementu `<button>`, m.in. `disabled`, `onClick` i `className`.
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Zawartość przycisku. |
+| `label` | `string` | — | Tekst używany, gdy `children` ma wartość `null` lub `undefined`. |
+| `type` | `button \| submit \| reset` | `button` | Określa zachowanie przycisku w formularzu. |
+| `variant` | `solid \| outline \| soft \| subtle \| ghost` | `solid` | Sposób stylowania przycisku. |
+| `color` | `primary \| secondary \| success \| info \| warning \| error` | `primary` | Kolor akcentowy. |
+| `size` | `xs \| sm \| md \| lg \| xl` | `md` | Rozmiar przycisku i ikon. |
+| `icon` | `string \| { start?: string, end?: string }` | — | Nazwa ikony po lewej lub obiekt wskazujący pozycję ikon. |
+| `square` | `boolean` | automatycznie | Włącza zwarty układ, domyślny dla przycisku z samą ikoną. |
+| `block` | `boolean` | — | Wypełnia dostępną szerokość. |
+
+Przy wywołaniu `buttonStyles` podaj `variant`, `color` i `size` jawnie. Wartości domyślne ustawia `Button`.

@@ -1,0 +1,76 @@
+---
+title: 'Input'
+description: 'Wspólne pole tekstowe formularzy i wyszukiwarki sklepu.'
+---
+
+import Example from "@/app/(docs)/_components/example";
+import Input from "@/components/ui/input";
+
+## Użycie
+
+Ustaw `type` zgodnie z przeznaczeniem pola. Powiąż widoczną etykietę z polem przez `htmlFor` i `id`. Ustaw `name`, aby odczytać wartość w danych formularza.
+
+<Example>
+  <div className="grid gap-1">
+    <label htmlFor="example-email">Adres e-mail</label>
+    <Input id="example-email" name="email" type="email" autoComplete="email" required />
+  </div>
+</Example>
+
+```tsx
+import Input from "@/components/ui/input";
+
+<div className="grid gap-1">
+  <label htmlFor="email">Adres e-mail</label>
+  <Input id="email" name="email" type="email" autoComplete="email" required />
+</div>
+```
+
+## Walidacja
+
+Formularz decyduje, kiedy pokazać błąd. Ustaw `aria-invalid` na polu z błędem i połącz je z widocznym komunikatem przez `aria-describedby`.
+
+<Example>
+  <div className="grid gap-1">
+    <label htmlFor="example-invalid-email">Adres e-mail</label>
+    <Input
+      id="example-invalid-email"
+      name="email"
+      type="email"
+      defaultValue="sklep"
+      aria-invalid
+      aria-describedby="example-email-error"
+    />
+    <p id="example-email-error" className="text-sm text-error">Wpisz poprawny adres e-mail.</p>
+  </div>
+</Example>
+
+```tsx
+<div className="grid gap-1">
+  <label htmlFor="email">Adres e-mail</label>
+  <Input
+    id="email"
+    name="email"
+    type="email"
+    aria-invalid={Boolean(emailError)}
+    aria-describedby={emailError ? "email-error" : undefined}
+  />
+  {emailError && <p id="email-error" className="text-sm text-error">{emailError}</p>}
+</div>
+```
+
+## API
+
+Standardowe propsy, m.in. `id`, `name`, `required` i `autoComplete`, trafiają do natywnego `<input>`. Wartość początkową ustaw przez `defaultValue`. Przy polu kontrolowanym przekaż `value` i aktualizuj ją w `onChange`.
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `type` | `text \| email \| search \| password` | `text` | Typ natywnego pola. |
+| `variant` | `outline \| soft \| subtle \| ghost \| none` | `outline` | Wygląd pola. Przy `none` zapewnij widoczny fokus w kontrolce nadrzędnej. |
+| `color` | `primary \| secondary \| success \| info \| warning \| error` | `primary` | Kolor akcentowy pola. |
+| `size` | `xs \| sm \| md \| lg \| xl` | `md` | Rozmiar wizualny pola i ikon. |
+| `icon` | `string \| { start?: string, end?: string }` | — | Nazwa dekoracyjnej [ikony](/design-system/components/icon) po lewej lub obiekt wskazujący pozycję ikon. |
+| `block` | `boolean` | — | Wypełnia dostępną szerokość. |
+| `className` | `string` | — | Dodaje klasy do kontenera pola. |
+| `disabled` | `boolean` | `false` | Blokuje edycję i pomija wartość przy wysyłaniu formularza. |
+| `readOnly` | `boolean` | `false` | Blokuje edycję i zachowuje wartość w danych formularza. |

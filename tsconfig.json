@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "collections/*": ["./.source/*"]
     }
   },
   "mdx": {
@@ -32,7 +33,7 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts",
-    "src/app/docs/**/*.mdx"
+    "src/app/(docs)/**/*.mdx"
   ],
   "exclude": ["node_modules"]
 }

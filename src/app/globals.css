@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@import "./prose.css" layer(components);
-
 @import "../styles/forms.css";
 @import "../styles/quantity-counter.css";
 @import "../styles/status-indicators.css";
@@ -15,6 +13,8 @@
 }
 
 @theme inline {
+  --spacing-header: var(--header-height);
+  --container-page: 90.5rem;
   --font-sans: var(--font-poppins);
 
   /* Semantic colors */

@@ -1,35 +1,44 @@
-## Organizacja plików — colocation
+# E-commerce Web
 
-Pliki używane wyłącznie przez daną trasę lub obszar aplikacji przechowuj przy
-nim w `src/app/`. Dotyczy to komponentów, funkcji pomocniczych, danych, stylów
-i treści, w tym plików MDX. Korzystaj z prywatnych folderów, takich jak
-`_components`, `_lib` i `_content`, aby oddzielić te zasoby od routingu.
-Przykład: treści dokumentacji przechowuj w `src/app/docs/_content/`.
+E-commerce Web to frontend sklepu i panelu klienta. Aplikacja używa Next.js (App Router), Reacta, TypeScriptu i Tailwinda. Dokumentacja korzysta z MDX i Fumadocs.
 
-Poza `src/app/` umieszczaj zasoby współdzielone przez różne obszary aplikacji,
-np. komponenty UI w `src/components/ui/` i wspólne funkcje w `src/lib/`.
-Pliki wymagane przez konwencje narzędzi umieszczaj w wymaganych lokalizacjach,
-np. `src/mdx-components.tsx`. Nie przenoś istniejących plików niezwiązanych
-z wykonywanym zadaniem wyłącznie w celu dostosowania ich do tej zasady.
+## Struktura repozytorium
 
-## Style i warianty
+Konfigurację i pliki uruchomieniowe projektu trzymaj w katalogu głównym.
 
-Używaj `cva` wyłącznie wtedy, gdy komponent wymaga wariantów stylów.
-Dla stałych stylów stosuj klasy Tailwind bezpośrednio w `className`.
+- `.agents/`
+- `.agents/skills/` — trzymaj każdy skill w osobnym katalogu.
+- `.agents/skills/<nazwa>/`
+- `.agents/skills/<nazwa>/SKILL.md` — opisz sposób wykonania powtarzalnego zadania.
+- `AGENTS.md` — zapisuj zasady pracy w repozytorium.
+- `README.md` — opisz konfigurację i uruchamianie projektu.
+- `src/` — kod współdzielony przez niezależne obszary trzymaj poza `app/`.
+- `src/app/` — definiuj trasy zgodnie z konwencjami Next.js.
+- `src/app/<trasa-lub-grupa>/` — stosuj **colocation**. Pliki jednej trasy umieszczaj przy niej, a pliki kilku tras danego obszaru w ich najbliższym wspólnym segmencie. Style trzymaj obok pliku, który je importuje.
+- `src/app/<trasa-lub-grupa>/_components/` — komponenty lokalne.
+- `src/app/<trasa-lub-grupa>/_content/` — treści MDX.
+- `src/app/<trasa-lub-grupa>/_lib/` — lokalne funkcje pomocnicze.
+- `src/assets/`
+- `src/assets/fonts/` — lokalne pliki fontów.
+- `src/assets/icons/` — ikony SVG.
+- `src/components/`
+- `src/components/common/` — wspólne elementy aplikacji.
+- `src/components/ui/` — podstawowe komponenty interfejsu.
+- `src/hooks/` — współdzielone hooki.
+- `src/lib/` — wspólne funkcje pomocnicze.
 
-## Wspólne komponenty formularzy
+## Standardy kodu
 
-W ekranach aplikacji używaj `Input` z `src/components/ui/input.tsx` dla typów `text`,
-`email`, `search` i `password` oraz `RadioGroup` z `src/components/ui/radio-group.tsx`
-dla wyboru dostawy, płatności, rozmiaru i koloru. Nie duplikuj ich stylów ani logiki
-w komponentach ekranów. Szczegóły API i walidacji: `docs/ui/forms.md`; przykłady
-stanów: `/design-system`. Jeśli potrzebny jest nowy rodzaj kontrolki, rozszerz
-warstwę wspólnych komponentów i uzupełnij dokumentację oraz design system.
+- Natywne atrybuty elementów typuj przez `React.ComponentProps<"element">`. Dyrektywę `"use client"` dodawaj na granicy kodu wymagającego stanu, hooków lub obsługi zdarzeń.
+- Stałe klasy Tailwinda zapisuj w `className`. Stosuj `cva`, gdy komponent ma warianty stylów.
+- W formularzach używaj wspólnego `Input` dla pól `text`, `email`, `search` i `password` oraz `RadioGroup` dla dostawy, płatności, rozmiaru i koloru.
+- Po zmianie publicznych propsów lub zachowania komponentu uaktualnij jego przykład i dokumentację w design systemie. Strony komponentów kończ sekcją `## API`.
 
-## Nazwy commitów
+## Skille
 
-Gdy użytkownik prosi o nazwę lub treść commita, zastosuj skill
-`docs/skills/commit-message/SKILL.md`.
+Skille przechowuj w `.agents/skills/<nazwa>/SKILL.md`. Używaj pól `name` i `description` oraz sekcji **Kiedy użyć**, **Kroki** i **Wynik**. Instrukcje pisz po polsku.
+
+Do przygotowania wiadomości commita, wykonania commita, publikacji i scalenia używaj `.agents/skills/git-commit/SKILL.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

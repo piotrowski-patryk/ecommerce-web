@@ -31,7 +31,7 @@ Konfigurację i pliki uruchomieniowe projektu trzymaj w katalogu głównym.
 
 - Natywne atrybuty elementów typuj przez `React.ComponentProps<"element">`. Dyrektywę `"use client"` dodawaj na granicy kodu wymagającego stanu, hooków lub obsługi zdarzeń.
 - Stałe klasy Tailwinda zapisuj w `className`. Stosuj `cva`, gdy komponent ma warianty stylów.
-- W formularzach używaj wspólnego `Input` dla pól `text`, `email`, `search` i `password` oraz `RadioGroup` dla dostawy, płatności, rozmiaru i koloru.
+- W formularzach używaj wspólnego `Input` dla pól `text`, `email`, `search` i `password`.
 - Po zmianie publicznych propsów lub zachowania komponentu uaktualnij jego przykład i dokumentację w design systemie. Strony komponentów kończ sekcją `## API`.
 
 ## Skille

@@ -61,13 +61,11 @@ Obecny frontend nie korzysta jeszcze z API backendu. Przy dodawaniu integracji t
 ## Komponenty UI
 
 W nowych ekranach korzystaj ze wspólnych komponentów z `src/components/ui/`. Dla pól tekstowych
-(`text`, `email`, `search`, `password`) używaj `Input`, a dla wyboru jednej opcji (dostawa,
-płatność, rozmiar, kolor) używaj `RadioGroup`. Nie kopiuj ich wyglądu i zachowania do komponentów
-konkretnego ekranu.
+(`text`, `email`, `search`, `password`) używaj `Input`. Etykietę, opis i komunikat błędu
+grupuj za pomocą `Field`.
 
 Po uruchomieniu aplikacji otwórz [design system](http://localhost:3030/design-system).
-Zasady walidacji znajdziesz w [poradniku formularzy](http://localhost:3030/design-system/forms),
-a API pojedynczego wyboru w [dokumentacji RadioGroup](http://localhost:3030/design-system/components/radio-group).
+Zasady walidacji znajdziesz w [poradniku formularzy](http://localhost:3030/design-system/forms).
 Pliki źródłowe MDX są w [katalogu design systemu](src/app/(docs)/_content/design-system/).
 
 ## Praca w repozytorium

@@ -11,13 +11,11 @@ description: 'Dobór kontrolek i obsługa walidacji na ekranach sklepu.'
 | Hasło do logowania | [Input](/design-system/components/input) | `type="password"`, `autoComplete="current-password"` |
 | Wyszukiwanie | [Input](/design-system/components/input) | `type="search"` |
 | Kod promocyjny | [Input](/design-system/components/input) | `type="text"` |
-| Dostawa lub płatność | [RadioGroup](/design-system/components/radio-group) | `variant="card"` |
-| Rozmiar lub kolor produktu | [RadioGroup](/design-system/components/radio-group) | `variant="size"` lub `variant="color"` |
 
 ## Walidacja
 
-Powiąż widoczną etykietę `Input` z polem przez `htmlFor` i `id`. Ustaw `name` na kontrolkach, których wartości formularz ma wysłać. `RadioGroup` używa wspólnego `name` dla wszystkich opcji i widocznej etykiety `legend`.
+Użyj [Field](/design-system/components/field), aby zgrupować etykietę, kontrolkę i komunikaty. Powiąż etykietę z kontrolką przez `htmlFor` i `id`. Ustaw `name` na kontrolkach, których wartości formularz ma wysłać.
 
-Wymagane pola oznacz przez `required`. Gdy formularz ma pokazać błąd, przekaż treść przez `RadioGroup.error`. Dla `Input` wyświetl komunikat obok pola i powiąż go z kontrolką przez `aria-describedby` oraz oznacz pole przez `aria-invalid`.
+Wymagane pola oznacz przez `required`. Komunikat błędu wyświetl w `FieldError`. Powiąż go z kontrolką przez `aria-describedby` i oznacz pole przez `aria-invalid`.
 
 Formularz decyduje, kiedy pokazać błąd i jak zareagować na odpowiedź serwera. Dostępność opcji, cenę dostawy i ważność kodu promocyjnego sprawdza logika aplikacji, w tym walidacja po stronie serwera. Pole `disabled` nie trafi do danych formularza. Gdy pole tekstowe ma zachować swoją wartość bez możliwości edycji, użyj `readOnly`.

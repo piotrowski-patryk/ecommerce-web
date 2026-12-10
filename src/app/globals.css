@@ -1,12 +1,5 @@
 @import "tailwindcss";
 
-@import "../styles/forms.css";
-@import "../styles/quantity-counter.css";
-@import "../styles/status-indicators.css";
-@import "../styles/info-card.css";
-@import "../styles/list-states.css";
-@import "../styles/modal.css";
-
 :root {
   color-scheme: light dark;
   --header-height: 4rem;

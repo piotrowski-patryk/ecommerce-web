@@ -1,0 +1,169 @@
+---
+title: 'Field'
+description: 'Komponenty do budowania pojedynczych pól i grupowania ich w formularzu.'
+---
+
+import Example from "@/app/(docs)/_components/example";
+import {
+  Field, FieldContent, FieldDescription, FieldError, FieldGroup,
+  FieldLabel, FieldLegend, FieldSeparator, FieldSet,
+} from "@/components/ui/field";
+import Input from "@/components/ui/input";
+
+## Użycie
+
+Umieść `FieldLabel` i kontrolkę w `Field`. Powiąż etykietę z kontrolką, przekazując tę samą wartość do `htmlFor` i `id`. Ustaw `name` na kontrolce, aby jej wartość trafiła do danych formularza.
+
+<Example>
+  <Field>
+    <FieldLabel htmlFor="field-example-email">Adres e-mail</FieldLabel>
+    <Input id="field-example-email" name="email" type="email" autoComplete="email" required />
+  </Field>
+</Example>
+
+```tsx
+import { Field, FieldLabel } from "@/components/ui/field";
+import Input from "@/components/ui/input";
+
+<Field>
+  <FieldLabel htmlFor="email">Adres e-mail</FieldLabel>
+  <Input id="email" name="email" type="email" autoComplete="email" required />
+</Field>
+```
+
+## Opis i walidacja
+
+Użyj `FieldDescription` do podpowiedzi, a `FieldError` do komunikatu walidacji. Gdy formularz wyświetla błąd, ustaw `aria-invalid` na kontrolce. W `aria-describedby` podaj identyfikatory widocznego opisu i błędu, rozdzielone spacją.
+
+<Example>
+  <Field>
+    <FieldLabel htmlFor="field-example-invalid-email">Adres e-mail</FieldLabel>
+    <Input
+      id="field-example-invalid-email"
+      name="email"
+      type="email"
+      defaultValue="sklep"
+      aria-invalid
+      aria-describedby="field-example-email-description field-example-email-error"
+    />
+    <FieldDescription id="field-example-email-description">
+      Na ten adres wyślemy potwierdzenie zamówienia.
+    </FieldDescription>
+    <FieldError id="field-example-email-error">Wpisz poprawny adres e-mail.</FieldError>
+  </Field>
+</Example>
+
+```tsx
+<Field>
+  <FieldLabel htmlFor="email">Adres e-mail</FieldLabel>
+  <Input
+    id="email"
+    name="email"
+    type="email"
+    aria-invalid={emailError ? true : undefined}
+    aria-describedby={emailError ? "email-description email-error" : "email-description"}
+  />
+  <FieldDescription id="email-description">
+    Na ten adres wyślemy potwierdzenie zamówienia.
+  </FieldDescription>
+  {emailError && <FieldError id="email-error">{emailError}</FieldError>}
+</Field>
+```
+
+## Akcja przy etykiecie
+
+Jeśli pole ma dodatkową akcję, umieść etykietę i link w jednym wierszu nad kontrolką. W przykładzie `/reset-hasla` to adres przykładowy.
+
+```tsx
+<Field>
+  <div className="flex items-center justify-between gap-2">
+    <FieldLabel htmlFor="password">Hasło</FieldLabel>
+    <a href="/reset-hasla" className="text-sm underline underline-offset-4">
+      Nie pamiętasz hasła?
+    </a>
+  </div>
+  <Input id="password" name="password" type="password" autoComplete="current-password" required />
+</Field>
+```
+
+## Grupowanie pól
+
+Użyj `FieldGroup`, aby ustalić wspólne odstępy między polami. Dodaj `FieldSet` z `FieldLegend`, jeśli pola mają wspólną nazwę, np. „Dane kontaktowe”. `FieldSeparator` oddziela sekcje formularza.
+
+<Example>
+  <FieldGroup className="w-full max-w-sm">
+    <FieldSet>
+      <FieldLegend>Dane kontaktowe</FieldLegend>
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="field-example-contact-name">Imię</FieldLabel>
+          <Input id="field-example-contact-name" name="name" autoComplete="given-name" />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="field-example-contact-email">Adres e-mail</FieldLabel>
+          <Input id="field-example-contact-email" name="email" type="email" autoComplete="email" />
+        </Field>
+      </FieldGroup>
+    </FieldSet>
+    <FieldSeparator />
+    <Field>
+      <div className="flex items-start gap-2">
+        <input
+          id="field-example-notifications"
+          name="notifications"
+          type="checkbox"
+          className="mt-1"
+          aria-describedby="field-example-notifications-description"
+        />
+        <FieldContent>
+          <FieldLabel htmlFor="field-example-notifications">Powiadomienia</FieldLabel>
+          <FieldDescription id="field-example-notifications-description">
+            Wysyłaj aktualizacje dotyczące zamówienia.
+          </FieldDescription>
+        </FieldContent>
+      </div>
+    </Field>
+  </FieldGroup>
+</Example>
+
+Użyj `FieldContent`, aby ułożyć etykietę i opis w jednej kolumnie obok kontrolki. Gdy blok zawiera samą informację, możesz nadać jej tytuł przez `FieldTitle`.
+
+```tsx
+<FieldGroup>
+  <FieldSet>
+    <FieldLegend>Dane kontaktowe</FieldLegend>
+    <FieldGroup>
+      <Field>
+        <FieldLabel htmlFor="name">Imię</FieldLabel>
+        <Input id="name" name="name" autoComplete="given-name" />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="email">Adres e-mail</FieldLabel>
+        <Input id="email" name="email" type="email" autoComplete="email" />
+      </Field>
+    </FieldGroup>
+  </FieldSet>
+  <FieldSeparator />
+  <FieldContent>
+    <FieldTitle>Potwierdzenie zamówienia</FieldTitle>
+    <FieldDescription>Wyślemy je po złożeniu zamówienia.</FieldDescription>
+  </FieldContent>
+</FieldGroup>
+```
+
+## API
+
+Komponenty przyjmują natywne propsy renderowanego elementu, w tym `id` i `className`. `FieldSeparator` renderuje pusty element `<hr>`.
+
+| Komponent | Typ propsów | Opis |
+| --- | --- | --- |
+| `Field` | `React.ComponentProps<"div">` | Układa elementy pola pionowo i ustala odstępy. |
+| `FieldLabel` | `React.ComponentProps<"label">` | Wyświetla etykietę. `htmlFor` wskazuje `id` kontrolki. |
+| `FieldDescription` | `React.ComponentProps<"p">` | Wyświetla tekst pomocniczy. Ustaw `id`, aby wskazać opis w `aria-describedby` kontrolki. |
+| `FieldError` | `React.ComponentProps<"p">` | Wyświetla komunikat błędu. Ustaw `id`, aby wskazać komunikat w `aria-describedby` kontrolki. |
+| `FieldGroup` | `React.ComponentProps<"div">` | Ustala odstępy między polami lub sekcjami. |
+| `FieldSet` | `React.ComponentProps<"fieldset">` | Grupuje powiązane kontrolki. Natywny prop `disabled` pozwala wyłączyć pola w grupie. |
+| `FieldLegend` | `React.ComponentProps<"legend">` | Nadaje grupie nazwę. Umieść jako pierwsze dziecko `FieldSet`. |
+| `FieldContent` | `React.ComponentProps<"div">` | Układa etykietę, opis lub tytuł w pionowej kolumnie. |
+| `FieldTitle` | `React.ComponentProps<"p">` | Wyświetla tytuł bloku informacyjnego w stylu etykiety. |
+| `FieldSeparator` | `React.ComponentProps<"hr">` bez `children` i `dangerouslySetInnerHTML` | Oddziela sekcje formularza. |

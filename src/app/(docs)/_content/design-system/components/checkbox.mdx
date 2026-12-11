@@ -1,0 +1,109 @@
+---
+title: 'Checkbox'
+description: 'Pole wyboru do zgód, ustawień i niezależnych opcji formularza.'
+---
+
+import Example from "@/app/(docs)/_components/example";
+import Checkbox from "@/components/ui/checkbox";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+
+## Użycie
+
+Powiąż `FieldLabel` z kontrolką przez `htmlFor` i `id`. Kliknięcie etykiety przełącza zaznaczenie. Ustaw `name` i `value`, aby formularz wysyłał wybraną opcję. Niezaznaczone pole jest pomijane w danych formularza.
+
+<Example>
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-example-updates" name="updates" value="email" />
+    <FieldLabel htmlFor="checkbox-example-updates">Powiadamiaj mnie o zamówieniu</FieldLabel>
+  </div>
+</Example>
+
+```tsx
+import Checkbox from "@/components/ui/checkbox";
+import { FieldLabel } from "@/components/ui/field";
+
+<div className="flex items-center gap-2">
+  <Checkbox id="updates" name="updates" value="email" />
+  <FieldLabel htmlFor="updates">Powiadamiaj mnie o zamówieniu</FieldLabel>
+</div>
+```
+
+## Kolor i ikona
+
+`color` ustala kolor ramki i wypełnienia zaznaczonego, włączonego pola. Niezaznaczone pola bez błędu i pola wyłączone mają neutralny kolor. Zaznacz `info` w przykładzie, aby zobaczyć zmianę koloru. Domyślna ikona to fajka (`check`). Przez `icon` możesz podać nazwę innej [ikony](/design-system/components/icon) z zasobów projektu.
+
+<Example>
+  {["primary", "secondary", "success", "info", "warning", "error"].map((color) => (
+    <div key={color} className="flex items-center gap-2">
+      <Checkbox id={`checkbox-example-${color}`} color={color} defaultChecked={color !== "info"} />
+      <FieldLabel htmlFor={`checkbox-example-${color}`}>{color}</FieldLabel>
+    </div>
+  ))}
+</Example>
+
+```tsx
+<Checkbox id="priority" name="priority" color="info" icon="rocket" defaultChecked />
+<FieldLabel htmlFor="priority">Zamówienie priorytetowe</FieldLabel>
+```
+
+## Rozmiar
+
+Użyj `size`, aby dopasować rozmiar pola, ikony i zaokrąglenia rogów. Domyślne `md` ma 16 × 16 px.
+
+<Example>
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <div key={size} className="flex items-center gap-2">
+      <Checkbox id={`checkbox-example-size-${size}`} size={size} defaultChecked />
+      <FieldLabel htmlFor={`checkbox-example-size-${size}`}>{size}</FieldLabel>
+    </div>
+  ))}
+</Example>
+
+## Stan wyłączony
+
+Użyj `disabled`, aby zablokować zmianę zaznaczenia. Przykład pokazuje wyłączone pole z zaznaczeniem początkowym.
+
+<Example>
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-example-invoice" defaultChecked disabled />
+    <FieldLabel htmlFor="checkbox-example-invoice">Faktura elektroniczna</FieldLabel>
+  </div>
+</Example>
+
+## Błąd walidacji
+
+Ustaw `aria-invalid` na kontrolce, aby użyć koloru `error`, i połącz ją z widocznym `FieldError` przez `aria-describedby`.
+
+<Example>
+  <Field>
+    <div className="flex items-center gap-2">
+      <Checkbox
+        id="checkbox-example-terms"
+        name="terms"
+        required
+        aria-invalid
+        aria-describedby="checkbox-example-terms-error"
+      />
+      <FieldLabel htmlFor="checkbox-example-terms">Akceptuję regulamin</FieldLabel>
+    </div>
+    <FieldError id="checkbox-example-terms-error">Zaakceptuj regulamin, aby kontynuować.</FieldError>
+  </Field>
+</Example>
+
+## API
+
+Komponent renderuje `<input type="checkbox">` o domyślnym rozmiarze 16 × 16 px i promieniu rogów 4 px.
+
+| Prop | Zastosowanie |
+| --- | --- |
+| `color` | `primary`, `secondary`, `success`, `info`, `warning` lub `error`. Domyślnie `primary`. |
+| `size` | `xs`, `sm`, `md`, `lg` lub `xl`. Domyślnie `md`. |
+| `icon` | Nazwa ikony widocznej po zaznaczeniu. Domyślnie `check`. |
+| `id` | Powiązanie z etykietą przez `htmlFor`. |
+| `name`, `value` | Nazwa i wartość zaznaczonej opcji w danych formularza. |
+| `defaultChecked` | Początkowe zaznaczenie pola niekontrolowanego. |
+| `checked`, `onChange` | Sterowanie zaznaczeniem. Nową wartość odczytaj z `event.currentTarget.checked`. |
+| `disabled` | Blokuje interakcję i pomija pole w danych formularza. |
+| `required` | Wymaga zaznaczenia przy natywnej walidacji formularza. |
+| `aria-invalid`, `aria-describedby` | Oznaczają błąd i wiążą kontrolkę z komunikatem. |
+| `className` | Dodaje klasy do elementu `input`. |

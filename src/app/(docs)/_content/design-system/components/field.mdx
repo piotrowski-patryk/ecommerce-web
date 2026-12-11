@@ -4,6 +4,7 @@ description: 'Komponenty do budowania pojedynczych pól i grupowania ich w formu
 ---
 
 import Example from "@/app/(docs)/_components/example";
+import Checkbox from "@/components/ui/checkbox";
 import {
   Field, FieldContent, FieldDescription, FieldError, FieldGroup,
   FieldLabel, FieldLegend, FieldSeparator, FieldSet,
@@ -108,11 +109,9 @@ Użyj `FieldGroup`, aby ustalić wspólne odstępy między polami. Dodaj `FieldS
     <FieldSeparator />
     <Field>
       <div className="flex items-start gap-2">
-        <input
+        <Checkbox
           id="field-example-notifications"
           name="notifications"
-          type="checkbox"
-          className="mt-1"
           aria-describedby="field-example-notifications-description"
         />
         <FieldContent>
